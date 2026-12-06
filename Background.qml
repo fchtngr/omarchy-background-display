@@ -309,12 +309,8 @@ Item {
   }
 
   function openSelector() {
-    var payload = JSON.stringify({ source: "backgrounds" })
-
-    // A cloned background may not summon the picker in-process, so it takes
-    // the IPC route instead.
-    if (!root.shell || !root.shell.summon("omarchy.image-picker", payload))
-      Util.execArgv(["omarchy-shell", "shell", "summon", "omarchy.image-picker", payload])
+    if (!root.shell || !root.shell.summon("io.github.fchtngr.background-display", ""))
+      Util.execArgv(["omarchy-shell", "shell", "summon", "io.github.fchtngr.background-display"])
   }
 
   function openThemeSwitcher() {
